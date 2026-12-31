@@ -183,7 +183,7 @@ const PROGRAMS = [
       "Use crayons, glue and scissors with help",
       "Manage eating, washing and toilet routine with growing independence"
     ],
-    "progress": "Progress is shared through observation, photos and parent interaction — what your child enjoyed, said and tried. No formal tests."
+    "progress": "Progress is shared through observation, photos and parent interaction — what your child enjoyed, said and tried."
   },
   {
     "id": "nursery",
@@ -488,6 +488,7 @@ const SCHOOL_CONFIG = {
     { src:"assets/annual-audience-clapping.webp", cat:"school", cap:"Big applause for little stars" },
     { src:"assets/annual-family-celebration.webp", cat:"school", cap:"Families celebrating together" },
     { src:"assets/annual-family-portrait.webp", cat:"school", cap:"Family moments to treasure" },
+    { src:"assets/annual-parent-child.webp", cat:"school", cap:"" },
     { src:"assets/annual-proud-mom.webp", cat:"school", cap:"Proud moms, happy hearts" },
     { src:"assets/annual-kindergarten-backdrop.webp", cat:"school", cap:"Kindergarten celebrations" },
     { src:"assets/annual-congratulations.webp", cat:"school", cap:"Congratulations, little achiever" },
@@ -643,8 +644,8 @@ $$(".acc-item").forEach(item => {
 });
 
 $("#galleryGrid").innerHTML = SCHOOL_CONFIG.gallery.map((g,i) => `
-  <button class="gallery-item hide" data-cat="${g.cat}" data-i="${i}" aria-label="View photo: ${g.cap}">
-    <figure><img src="${g.src}" alt="${g.cap} at SHIKSHAKUL" loading="lazy"><figcaption>${g.cap}</figcaption></figure>
+  <button class="gallery-item hide" data-cat="${g.cat}" data-i="${i}" aria-label="View photo${g.cap ? ": " + g.cap : " at SHIKSHAKUL"}">
+    <figure><img src="${g.src}" alt="${g.cap ? g.cap + " at SHIKSHAKUL" : "SHIKSHAKUL celebration"}" loading="lazy">${g.cap ? `<figcaption>${g.cap}</figcaption>` : ""}</figure>
   </button>`).join("");
 
 /* Gallery: Our School / Our Children, first 3 rows shown, View More expands */
@@ -692,7 +693,7 @@ const lb = $("#lightbox"), lbImg = $("img", lb), lbCap = $("figcaption", lb);
 let lbList = [], lbPos = 0;
 function renderLb(){
   const g = SCHOOL_CONFIG.gallery[lbList[lbPos]];
-  lbImg.src = g.src; lbImg.alt = g.cap + " at SHIKSHAKUL"; lbCap.textContent = g.cap;
+  lbImg.src = g.src; lbImg.alt = g.cap ? g.cap + " at SHIKSHAKUL" : "SHIKSHAKUL celebration"; lbCap.textContent = g.cap; lbCap.style.display = g.cap ? "" : "none";
   lb.hidden = false; document.body.style.overflow = "hidden";
 }
 function showLb(i){
